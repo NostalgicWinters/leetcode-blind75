@@ -1,40 +1,41 @@
-
 class TimeMap {
-private:
-    unordered_map<string, vector<pair<int, string>>> mp;
-
 public:
+    unordered_map<string, vector<pair<string, int>>> t;
+
     TimeMap() {
-        
     }
 
     void set(string key, string value, int timestamp) {
-        mp[key].push_back({timestamp, value});
+        t[key].push_back({value, timestamp});
     }
 
     string get(string key, int timestamp) {
-        if (mp.find(key) == mp.end()) {
+        auto k = t.find(key);
+
+        if (k == t.end())
             return "";
-        }
 
-        auto &v = mp[key];
+        auto& v = k->second;
 
-        int low = 0;
-        int high = v.size() - 1;
-        string ans = "";
+        int left = 0;
+        int right = (int)v.size() - 1;
+        string result = "";
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
 
-            if (v[mid].first <= timestamp) {
-                ans = v[mid].second;
-                low = mid + 1;
-            } 
+            if (v[mid].second == timestamp) {
+                return v[mid].first;
+            }
+            else if (v[mid].second > timestamp) {
+                right = mid - 1;
+            }
             else {
-                high = mid - 1;
+                result = v[mid].first;
+                left = mid + 1;
             }
         }
 
-        return ans;
+        return result;
     }
 };
