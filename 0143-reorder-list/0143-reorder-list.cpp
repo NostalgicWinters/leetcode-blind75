@@ -9,29 +9,43 @@
  * };
  */
 
+
 class Solution {
 public:
     void reorderList(ListNode* head) {
-        int count = 0;
-        ListNode* temp1 = head;
-        vector<int> v;
-        while(temp1!=nullptr){
-            v.push_back(temp1->val);
-            count++;
-            temp1 = temp1->next;
+        if (!head || !head->next) return;
+
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        while (fast->next && fast->next->next) {
+            slow = slow->next;
+            fast = fast->next->next;
         }
 
-        ListNode* temp2 = head;
-        int i = 0;
-        while(temp2!=nullptr){
-            if(i%2==0){
-                temp2->val = v[i/2];
-            } else{
-                int n = i/2;
-                temp2->val = v[count-n-1];
-            }
-            temp2 = temp2->next;
-            i++;
+        ListNode* curr = slow->next;
+        ListNode* prev = nullptr;
+        slow->next = nullptr;
+
+        while (curr != nullptr) {
+            ListNode* next = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        ListNode* first = head;
+        ListNode* second = prev;
+
+        while (second != nullptr) {
+            ListNode* t1 = first->next;
+            ListNode* t2 = second->next;
+
+            first->next = second;
+            second->next = t1;
+
+            first = t1;
+            second = t2;
         }
     }
 };
